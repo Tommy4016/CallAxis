@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Button from './Button';
+import { Disc } from 'lucide-react';
 
 const Navigation = () => {
   const scrollToCTA = () => {
@@ -17,7 +18,7 @@ const Navigation = () => {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       style={{
         borderBottom: '1px solid var(--border-light)',
-        backgroundColor: 'rgba(255, 255, 255, 0.8)',
+        backgroundColor: 'rgba(15, 23, 42, 0.8)', // Dark semi-transparent
         backdropFilter: 'blur(12px)',
         position: 'sticky',
         top: 0,
@@ -25,7 +26,8 @@ const Navigation = () => {
       }}
     >
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '80px' }}>
-        <div style={{ fontSize: '1.5rem', fontWeight: '800', fontFamily: 'var(--font-display)', letterSpacing: '-0.03em', color: 'var(--brand-primary)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.25rem', fontWeight: '700', fontFamily: 'var(--font-display)', letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
+          <Disc size={24} color="var(--brand-primary)" />
           CallAxis
         </div>
         <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>

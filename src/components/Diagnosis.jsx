@@ -1,93 +1,71 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { AlertCircle, Clock, Users, DollarSign } from 'lucide-react';
+import { XCircle, AlertTriangle, ArrowDown } from 'lucide-react';
+
+const PainPoint = ({ icon: Icon, title, desc, delay }) => (
+    <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4, delay }}
+        className="card"
+        style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '16px',
+            backgroundColor: 'rgba(239, 68, 68, 0.05)',
+            borderColor: 'rgba(239, 68, 68, 0.2)'
+        }}
+    >
+        <div style={{
+            padding: '8px',
+            borderRadius: '8px',
+            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+            color: 'var(--brand-danger)',
+            flexShrink: 0
+        }}>
+            <Icon size={20} />
+        </div>
+        <div>
+            <h4 style={{ fontSize: '1.1rem', fontWeight: '600', marginBottom: '8px', color: 'var(--text-primary)' }}>{title}</h4>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>{desc}</p>
+        </div>
+    </motion.div>
+);
 
 const Diagnosis = () => {
-    const problems = [
-        {
-            icon: AlertCircle,
-            title: "Missed Opportunities",
-            desc: "62% of calls go to voicemail during peak hours. 85% of callers who reach voicemail hang up immediately."
-        },
-        {
-            icon: Clock,
-            title: "After-Hours Leakage",
-            desc: "Service inquiries don't stop at 5 PM. Leads calling after hours are instantly lost to competitors who pick up."
-        },
-        {
-            icon: Users,
-            title: "Inconsistent Handling",
-            desc: "Front desk staff get overwhelmed, leading to rushed interactions, poor qualification, and lost appointments."
-        },
-        {
-            icon: DollarSign,
-            title: "Invisible Revenue Loss",
-            desc: "Every missed call is a lost high-value client. The cumulative loss over a single year often exceeds six figures."
-        }
-    ];
-
     return (
         <section className="section" style={{ backgroundColor: 'var(--bg-primary)' }}>
             <div className="container">
-                <div style={{ maxWidth: '800px', margin: '0 auto 80px', textAlign: 'center' }}>
-                    <div className="badge" style={{ background: '#FEF2F2', color: '#DC2626', borderColor: '#FECACA' }}>Critical Analysis</div>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        style={{ fontSize: 'var(--heading-lg)', marginBottom: '24px', color: 'var(--brand-primary)' }}
-                    >
-                        It’s Not a Staffing Problem.<br />It’s a Systems Failure.
-                    </motion.h2>
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        style={{ fontSize: '1.25rem', color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}
-                    >
-                        Humans cannot scale instantly, work 24/7, or answer 5 concurrent calls perfectly.
-                    </motion.p>
+                <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+                    <div className="badge" style={{ borderColor: 'rgba(239, 68, 68, 0.3)', color: 'var(--brand-danger)', backgroundColor: 'rgba(239, 68, 68, 0.1)' }}>
+                        <AlertTriangle size={14} style={{ marginRight: '6px' }} /> System Failure
+                    </div>
+                    <h2 style={{ fontSize: 'var(--heading-lg)', marginBottom: '24px' }}>Where Manual Systems <span style={{ color: 'var(--brand-danger)' }}>Break Down</span></h2>
+                    <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
+                        Traditional reception models are single-threaded and prone to latency.
+                    </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-8">
-                    {problems.map((prob, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.1 }}
-                            className="card"
-                            style={{
-                                padding: '40px',
-                                backgroundColor: 'var(--bg-secondary)',
-                                border: '1px solid var(--border-light)',
-                                display: 'flex',
-                                alignItems: 'flex-start',
-                                gap: '24px'
-                            }}
-                        >
-                            <div style={{
-                                flexShrink: 0,
-                                width: '48px',
-                                height: '48px',
-                                borderRadius: '12px',
-                                backgroundColor: '#FFF',
-                                color: '#EF4444',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                border: '1px solid var(--border-light)'
-                            }}>
-                                <prob.icon size={24} />
-                            </div>
-                            <div>
-                                <h3 style={{ fontSize: '1.25rem', marginBottom: '12px', fontWeight: '600', color: 'var(--brand-primary)' }}>{prob.title}</h3>
-                                <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>{prob.desc}</p>
-                            </div>
-                        </motion.div>
-                    ))}
+                <div className="grid md:grid-cols-3 gap-8">
+                    <PainPoint
+                        icon={XCircle}
+                        title="62% Unanswered Calls"
+                        desc="Front desk staff are busy or out of office. Voicemail is a dead end where leads go to die."
+                        delay={0.1}
+                    />
+                    <PainPoint
+                        icon={ArrowDown}
+                        title="Latency = Lost Revenue"
+                        desc="Every minute of delay in response reduces conversion probability by 10x. Speed is the only currency."
+                        delay={0.2}
+                    />
+                    <PainPoint
+                        icon={AlertTriangle}
+                        title="Unqualified Booking"
+                        desc="Calendar filled with low-intent prospects or spam, wasting valuable operational hours."
+                        delay={0.3}
+                    />
                 </div>
             </div>
         </section>
