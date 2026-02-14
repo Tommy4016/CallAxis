@@ -1,26 +1,39 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import clsx from 'clsx';
 
-const Button = ({ children, onClick, className = '', style = {} }) => {
-  const defaultStyles = {
-    backgroundColor: 'var(--brand-primary)',
-    color: '#fff',
-    padding: '12px 24px',
-    borderRadius: 'var(--radius-md)',
-    fontWeight: '500',
-    fontSize: '1rem',
-    border: 'none',
-    cursor: 'pointer',
-    transition: 'opacity 0.2s ease'
+const Button = ({
+  children,
+  onClick,
+  variant = 'primary',
+  className = '',
+  style = {},
+  type = 'button'
+}) => {
+  const baseStyles = 'btn';
+  const variantStyles = {
+    primary: 'btn-primary',
+    secondary: 'btn-secondary',
   };
 
   return (
-    <button
+    <motion.button
+      type={type}
       onClick={onClick}
-      className={`btn-primary ${className}`}
-      style={{ ...defaultStyles, ...style }}
+      className={clsx(baseStyles, variantStyles[variant], className)}
+      style={style}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        type: "spring",
+        stiffness: 400,
+        damping: 17
+      }}
     >
       {children}
-    </button>
+    </motion.button>
   );
 };
 
